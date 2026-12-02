@@ -1,5 +1,5 @@
-<!-- BEGIN:nextjs-agent-rules -->
-# This is NOT the Next.js you know
+# Blog project
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
-<!-- END:nextjs-agent-rules -->
+The blog uses Vue 3, VitePress, and npm. Run `npm ci`, `npm run build`, then `npm test` on Node.js 22. The Cloudflare Pages artifact is `out/`.
+
+Preserve the existing article, note, and tutorial URLs. Add original entries to `notes/` or a retained route under `posts/`. Draft Markdown belongs in `drafts/`. Keep third-party material attributed and reachable from `reprints/`.
