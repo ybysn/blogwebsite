@@ -21,6 +21,12 @@ test('legacy article URLs render and the unified index contains both kinds of no
   assert.match(read('_redirects'), /^\/posts \/notes\/ 301$/m)
 })
 
+test('Markdown tables retain native headers inside a focusable scroll container', () => {
+  const wrapper = /<div class="table-scroll" tabindex="0" role="group" aria-label="表格">\s*<table>\s*<thead>\s*<tr>\s*<th(?:\s[^>]*)?>/
+  assert.match(read('notes/codex-cli-commands.html'), wrapper)
+  assert.match(read('tutorial/stage-2/backend/modern-cli.html'), wrapper)
+})
+
 test('published metadata keeps permanent RSS GUIDs and real modification dates', () => {
   const item = 'https://blog.ybysn.org/posts/self-hosted-vaultwarden-guide'
   const feed = read('feed.xml')

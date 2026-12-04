@@ -57,7 +57,6 @@ button:not(:disabled), summary { cursor: pointer; }
 .article-meta time { margin-right: 0.5rem; }
 .article-content { overflow-wrap: anywhere; }
 .article-content img { display: block; max-width: 100%; height: auto; }
-.article-content table { display: block; overflow-x: auto; }
 .article-content pre { overflow: auto; }
 .article-content .header-anchor { margin-left: 0.25em; text-decoration: none; }
 .article-content .header-anchor::after { content: '#'; opacity: 0; }

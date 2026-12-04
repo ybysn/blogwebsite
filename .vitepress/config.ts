@@ -34,6 +34,13 @@ export default defineConfig({
     toc: { level: [2, 3] },
     codeCopyButtonTitle: '复制代码',
     image: { lazyLoading: true },
+    config(markdown) {
+      markdown.renderer.rules.table_open = (tokens, index, options, _env, renderer) =>
+        '<div class="table-scroll" tabindex="0" role="group" aria-label="表格">\n' +
+        renderer.renderToken(tokens, index, options)
+      markdown.renderer.rules.table_close = (tokens, index, options, _env, renderer) =>
+        renderer.renderToken(tokens, index, options) + '</div>\n'
+    },
   },
   head: [
     ['link', { rel: 'icon', href: '/favicon.ico' }],

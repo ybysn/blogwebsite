@@ -638,54 +638,65 @@ a:hover {
   margin: 1.5em 0;
 }
 
-/* Article compact key-value table */
-.article-content table {
-  width: fit-content;
-  min-width: 520px;
-  max-width: 100%;
-  margin: 16px 0 26px;
-  border-collapse: separate;
-  border-spacing: 0;
+/* Article tables */
+.article-content .table-scroll {
+  --table-heading-bg: #eaf6fd;
+  --table-accent: #075985;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  margin-block: 1rem 1.75rem;
+  overflow-x: auto;
+  scrollbar-color: var(--table-accent) var(--table-heading-bg);
   border: 1px solid var(--border);
-  border-radius: 8px;
-  overflow: hidden;
-  font-size: 15px;
-  line-height: 1.55;
+  border-radius: 12px;
   background: var(--bg);
 }
 
-.article-content thead th {
-  padding: 10px 14px;
-  background: var(--surface);
-  color: var(--text);
-  font-weight: 700;
-  text-align: left;
-  border-bottom: 1px solid var(--border);
+.dark .article-content .table-scroll {
+  --table-heading-bg: #1c2e3b;
+  --table-accent: #7dd3fc;
 }
 
-.article-content tbody td {
-  padding: 10px 14px;
-  border-bottom: 1px solid var(--border);
+.article-content .table-scroll:focus-visible {
+  outline-color: var(--table-accent);
+}
+
+.article-content table {
+  inline-size: 100%;
+  border-spacing: 0;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.article-content table :is(th, td) {
+  padding: 0.625rem clamp(0.625rem, 1.25vw, 0.875rem);
+  border-block-end: 1px solid var(--border-strong);
+  color: var(--text);
+  text-align: center;
   vertical-align: middle;
-  color: var(--text);
+  overflow-wrap: normal;
 }
 
-.article-content tbody tr:last-child td {
-  border-bottom: none;
+.article-content table :is(th, td) + :is(th, td) {
+  border-inline-start: 1px solid var(--border-strong);
 }
 
-.article-content tbody td:first-child {
-  width: 110px;
-  color: var(--text-2);
-  font-weight: 600;
-  white-space: nowrap;
-  background: var(--surface);
+.article-content table thead th {
+  background: var(--table-heading-bg, var(--surface));
+  font-weight: 700;
+  border-block-end-color: var(--border);
 }
 
-.article-content tbody td:last-child {
-  min-width: 280px;
-  max-width: 520px;
-  color: var(--text);
+.article-content table tbody tr:nth-child(even) {
+  background: color-mix(in srgb, var(--table-heading-bg, var(--surface)) 40%, var(--bg));
+}
+
+.article-content table tbody tr:last-child > :is(th, td) {
+  border-block-end: 0;
+}
+
+.article-content .table-scroll a:not(:hover) {
+  color: var(--table-accent);
 }
 
 .article-content table code {
@@ -693,11 +704,10 @@ a:hover {
   border: none;
   border-radius: 4px;
   background: var(--code-bg);
-  color: var(--accent-a);
-  font-size: 14px;
+  color: var(--table-accent, var(--accent-a));
+  font-size: 0.875rem;
   line-height: 1.45;
-  white-space: normal;
-  word-break: break-all;
+  white-space: pre;
 }
 
 /* Shiki syntax highlighting — dual theme switching */
@@ -707,22 +717,6 @@ pre code span {
 
 .dark pre code span {
   color: var(--shiki-dark);
-}
-
-@media (max-width: 640px) {
-  .article-content table {
-    width: 100%;
-    min-width: 0;
-    font-size: 14px;
-  }
-
-  .article-content tbody td:first-child {
-    width: 88px;
-  }
-
-  .article-content tbody td:last-child {
-    min-width: 0;
-  }
 }
 
 /* ========== Hero section ========== */
