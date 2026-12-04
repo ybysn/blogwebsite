@@ -197,7 +197,7 @@ sudo certbot --nginx -d vault.example.com
 在 **SMTP Email Settings** 区域：
 
 | 字段                | 填写内容                       |
-| ------------------- | ------------------------------ |
+| :-------------------: | :------------------------------: |
 | Enabled             | ✅ 勾选                         |
 | Use Sendmail        | ❌ 不勾选                       |
 | Host                | `smtp.qq.com`                  |
@@ -238,7 +238,7 @@ sudo certbot --nginx -d vault.example.com
 访问 `https://vault.example.com/admin/diagnostics`，检查以下几项：
 
 | 检查项                | 正常状态        | 如果错误                                                     |
-| --------------------- | --------------- | ------------------------------------------------------------ |
+| :---------------------: | :---------------: | :------------------------------------------------------------: |
 | **Internet access**   | Ok              | 由于已配置 DNS，极少出现。若仍报错，检查宿主机网络和防火墙出站规则。 |
 | **Websocket enabled** | Yes（无 Error） | 检查 Nginx 配置中是否包含 WebSocket 头（见 4.1）             |
 | **NTP (时间同步)**    | Ok              | 通常与外网问题相关，解决 Internet access 即可                |
@@ -282,7 +282,7 @@ docker-compose down && docker-compose up -d
 ## 附录：常用维护命令速查
 
 | 操作                 | 命令                                                         |
-| -------------------- | ------------------------------------------------------------ |
+| :--------------------: | :------------------------------------------------------------: |
 | 查看容器日志         | `docker logs -f vaultwarden`                                 |
 | 重启 Vaultwarden     | `cd ~/vaultwarden && docker-compose restart`                 |
 | 进入容器内部 Shell   | `docker exec -it vaultwarden /bin/sh`                        |

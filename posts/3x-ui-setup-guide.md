@@ -70,7 +70,7 @@ bash <(curl -Ls https://raw.githubusercontent.com/mhsanaei/3x-ui/master/install.
 进入 **入站列表 → 添加入站**，进行如下配置：
 
 | 字段     | 值          |
-| :------- | :---------- |
+| :-------: | :----------: |
 | 备注     | `VLESS-WS`  |
 | 协议     | `vless`     |
 | 端口     | `443`       |
@@ -86,7 +86,7 @@ bash <(curl -Ls https://raw.githubusercontent.com/mhsanaei/3x-ui/master/install.
 ### 面板设置
 
 | 字段     | 值            |
-| :------- | :------------ |
+| :-------: | :------------: |
 | 备注     | `VMess-TCP`   |
 | 协议     | `vmess`       |
 | 端口     | `10410-10417` |
@@ -102,7 +102,7 @@ bash <(curl -Ls https://raw.githubusercontent.com/mhsanaei/3x-ui/master/install.
 ### 面板设置
 
 | 字段     | 值                         |
-| :------- | :------------------------- |
+| :-------: | :-------------------------: |
 | 备注     | `Shadowsocks`              |
 | 协议     | `shadowsocks`              |
 | 端口     | `8388`                     |
@@ -141,7 +141,7 @@ openssl rand -hex 8
 ### 第三步：在面板中添加入站
 
 | 字段       | 值                          |
-| :--------- | :-------------------------- |
+| :---------: | :--------------------------: |
 | 协议       | `vless`                     |
 | 端口       | `8443`                      |
 | Flow       | `xtls-rprx-vision`          |
@@ -167,7 +167,7 @@ vless://UUID@IP:8443?type=tcp&security=reality&pbk=公钥&fp=chrome&sni=yahoo.co
 ### 面板设置
 
 | 字段     | 值            |
-| :------- | :------------ |
+| :-------: | :------------: |
 | 协议     | `trojan`      |
 | 端口     | `10420-10427` |
 | 安全性   | `无`          |
@@ -237,7 +237,7 @@ journalctl --vacuum-size=100M
 ## 9. 快速参考 — 全部端口一览
 
 | 端口        | 协议             | 用途              |
-| :---------- | :--------------- | :---------------- |
+| :----------: | :---------------: | :----------------: |
 | 443         | VLESS-WS         | 基础 WebSocket    |
 | 8388        | Shadowsocks      | SS 2022-blake3    |
 | 8443        | VLESS-Reality    | 隐匿 TLS          |
